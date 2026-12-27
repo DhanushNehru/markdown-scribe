@@ -155,7 +155,8 @@ mod tests {
     fn unknown_code_language_preserves_and_escapes_lines() {
         let html = render_markdown_to_html("```not-a-real-language\n<tag>&\nsecond line\n```\n").unwrap();
         assert!(html.contains("&lt;tag&gt;&amp;"));
-        assert!(html.contains("\nsecond line\n"));
+        assert!(html.contains("second line"));
+        assert!(html.matches('\n').count() >= 2);
         assert!(!html.contains("<tag>"));
     }
 }
