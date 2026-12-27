@@ -147,3 +147,16 @@ fn watch_file(file: &str) -> Result<()> {
         }
     }
 }
+#[cfg(test)]
+mod tests {
+    use super::render_markdown_to_html;
+
+    #[test]
+    fn unknown_code_language_preserves_and_escapes_lines() {
+        let html = render_markdown_to_html("```not-a-real-language\n<tag>&\nsecond line\n```\n").unwrap();
+        assert!(html.contains("&lt;tag&gt;&amp;"));
+        assert!(html.contains("second line"));
+        assert!(html.matches('\n').count() >= 2);
+        assert!(!html.contains("<tag>"));
+    }
+}
