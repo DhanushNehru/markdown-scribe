@@ -26,8 +26,9 @@ enum Commands {
         input: String,
         #[arg(short, long, default_value = "output.html")]
         output: String,
+        /// PDF export is not implemented yet.
         #[arg(long)]
-        pdf: Option<String>, // Optional PDF output path
+        pdf: Option<String>,
     },
     Watch {
         #[arg(short, long)]
@@ -44,15 +45,13 @@ fn main() -> Result<()> {
 
     match cli.command {
         Commands::Render { input, output, pdf } => {
+            if pdf.is_some() {
+                anyhow::bail!("PDF export is not implemented; omit --pdf to render HTML");
+            }
             let md = read_to_string(&input).context("Failed to read input file")?;
             let html = render_markdown_to_html(&md)?;
             write(&output, html).context("Failed to write output file")?;
             println!("Rendered to {}", output);
-
-            if let Some(pdf_path) = pdf {
-                render_to_pdf(&md, &pdf_path)?;
-                println!("PDF rendered to {}", pdf_path);
-            }
         }
         Commands::Watch { file } => {
             watch_file(&file)?;
@@ -117,12 +116,6 @@ fn highlighted_html_for_string(s: &str, ss: &SyntaxSet, highlighter: &mut Highli
         output.push('\n');
     }
     Ok(output)
-}
-
-fn render_to_pdf(_input: &str, _output_path: &str) -> Result<()> {
-    // PDF rendering not fully implemented yet
-    // The printpdf API requires more complex setup
-    Ok(())
 }
 
 fn watch_file(file: &str) -> Result<()> {
