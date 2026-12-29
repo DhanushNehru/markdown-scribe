@@ -13,7 +13,7 @@ A fast and extensible Markdown renderer and editor built in Rust, designed for c
 - **File Watching** - Auto-rerender Markdown when files change
 - **Syntax Highlighting** - Code blocks are highlighted using `syntect`
 - **Extended Markdown** - Support for tables, task lists, strikethrough, and footnotes
-- **PDF Export** - Support for exporting rendered Markdown to PDF (in development)
+- **PDF Export** - Planned, not yet available
 - **No External Dependencies** - Fully client-side, works offline
 
 ## Installation
@@ -41,7 +41,7 @@ cargo run -- render --input example.md --output output.html
 **Options:**
 - `--input, -i` - Path to input Markdown file (required)
 - `--output, -o` - Path to output HTML file (default: `output.html`)
-- `--pdf` - Optional path to render as PDF
+- `--pdf` - Not implemented. Supplying this option returns an error before writing any output. Omit it to render HTML.
 
 ### Watch Mode
 
